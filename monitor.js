@@ -16,7 +16,7 @@ export async function start(){manualPaused=false;if(running)return;running=true;
 export function stop(reason='stopped'){if(reason==='manual')manualPaused=true;generation++;running=false;wakeRound=null;inFlight=false;clearTimeout(timer);const old=session;session=null;const unlock=release;release=null;closing=closing.then(async()=>{try{if(old)await put('sessions',closeSession(old,typeof reason==='string'?reason:'pagehide'));}catch(e){console.error(e)}finally{unlock?.()}});emit();return closing}
 export async function loadLatest(){const token=generation;const rows=await list('measurements',{index:'profileTime',range:IDBKeyRange.bound([activeId(),0],[activeId(),Number.MAX_SAFE_INTEGER]),limit:100});if(token===generation&&!latest){latest=rows[0]||null;for(const row of rows)for(const r of row.results||[])if(!recent.has(r.target))recent.set(r.target,{...r,at:row.completedAt});emit()}}
 
-export async function resetProfile(){stop("profile-switch");await closing;latest=null;recent.clear();proven.clear();error="";assessment={};lastAt=0;await loadLatest();emit();if(settings().autoCollect)start();}
+export async function resetProfile(restart=settings().autoCollect&&!manualPaused){stop("profile-switch");await closing;latest=null;recent.clear();proven.clear();error="";assessment={};lastAt=0;await loadLatest();emit();if(restart)start();}
 
 // Visibilidade não equivale a suspensão: manter consultas reais quando o navegador permitir.
 export function onMonitorHidden(){emit();}
