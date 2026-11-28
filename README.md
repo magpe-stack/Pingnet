@@ -552,3 +552,12 @@ Após salvar uma anotação, protocolo, perfil ou backup, uma confirmação temp
 ## Localização dos perfis
 
 Em Minha Conexão, crie ou edite um perfil, informe o raio (50 a 2000 m), toque em Associar localização atual, autorize o navegador e salve o perfil. A precisão estimada é exibida; se superar o raio, tente novamente. Remover localização e salvar exclui a associação local. As coordenadas integram os backups: proteja esses arquivos. Em Configurações → Localização, escolha Desativado, Assistido ou Piloto automático. A localização é consultada enquanto o aplicativo estiver visível, aproximadamente a cada 30 segundos. São exigidas duas observações separadas por pelo menos 30 segundos, precisão compatível com o raio e ausência de sobreposição. O modo assistido oferece uma confirmação; o automático seleciona o perfil reconhecido. Locais desconhecidos mantêm o perfil atual. A localização não identifica a rede Wi-Fi; confira a rede em uso. A última troca é guardada nas preferências. Em Configurações → Localização há orientações e acesso ao cadastro. Backups antigos continuam compatíveis.
+
+
+### Segurança, permissões e Modo Sentinela
+
+A localização começa desativada. No modo Sentinela, a primeira consulta de reconhecimento não exige alta precisão; a confirmação de um candidato solicita maior precisão. Falhas temporárias aumentam o intervalo de consulta progressivamente até cinco minutos. A permissão negada interrompe as consultas até nova tentativa ou retomada. Ao ocultar a página, as sugestões e confirmações pendentes são invalidadas. O aplicativo não registra trajetos nem envia coordenadas a servidores próprios; o navegador e o sistema operacional podem usar seus serviços de localização.
+
+Antes de trocar de perfil, confira a rede efetivamente utilizada. A troca encerra a sessão anterior e respeita a pausa manual. Durante edição de perfil, restauração ou troca manual, a troca automática é bloqueada ou invalidada. A associação geográfica não é prova de identidade da rede. Para apagar coordenadas, remova a associação em Minha Conexão e salve; cópias anteriores de backup ainda podem conter os dados. Guarde os backups em local privado e nunca os inclua no repositório público.
+
+Para publicar pelo GitHub Desktop, extraia o ZIP na raiz do clone local, substitua os arquivos correspondentes, confira Changes, faça Commit e Push origin. Não inclua backups pessoais. Após a publicação, atualize o PWA e confira a versão em Sobre.
