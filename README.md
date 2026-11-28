@@ -547,3 +547,8 @@ O menu de acesso rápido do cabeçalho abre para a esquerda e fecha para a direi
 ### Confirmação de salvamento
 
 Após salvar uma anotação, protocolo, perfil ou backup, uma confirmação temporária aparece por três segundos. O aviso de sucesso é exibido somente após a gravação efetiva; cancelamentos e falhas não geram confirmação.
+
+
+## Localização dos perfis
+
+Em Minha Conexão, crie ou edite um perfil, informe o raio (50 a 2000 m), toque em Associar localização atual, autorize o navegador e salve o perfil. A precisão estimada é exibida; se superar o raio, tente novamente. Remover localização e salvar exclui a associação local. As coordenadas integram os backups: proteja esses arquivos. A localização é solicitada somente por ação explícita, não identifica a rede Wi-Fi e ainda não altera perfis automaticamente. Em Configurações → Localização há orientações e acesso ao cadastro. Backups antigos continuam compatíveis.
