@@ -542,3 +542,8 @@ O Modo Sentinela, em Configurações → Coletas, abaixo dos controles de coleta
 ## Menu de acesso rápido
 
 O menu de acesso rápido do cabeçalho abre para a esquerda e fecha para a direita, sem deslocar o conteúdo. Os seis atalhos são: modo silencioso, claro/escuro, tela cheia, Sentinela, próximo tema e Salvar. O tema avança na ordem da galeria e retorna ao primeiro após o último. Salvar utiliza o mesmo fluxo de Arquivo → Salvar. Esc ou toque fora fecha o painel.
+
+
+### Confirmação de salvamento
+
+Após salvar uma anotação, protocolo, perfil ou backup, uma confirmação temporária aparece por três segundos. O aviso de sucesso é exibido somente após a gravação efetiva; cancelamentos e falhas não geram confirmação.
