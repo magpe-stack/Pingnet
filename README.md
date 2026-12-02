@@ -938,4 +938,7 @@ Em Configurações → Central de manutenção, use Verificar agora para consult
 
 ### LEDs de atividade dos servidores
 
-O LED circular identifica o servidor do ciclo ativo, desde o início da consulta até a transição efetiva para o próximo ciclo. Permanece aceso durante o intervalo de coleta, mesmo após a resposta. Usa a cor de atividade do tema e cinza-claro quando inativo. Todos ficam apagados quando o monitoramento para ou a referência do ciclo está indisponível.
+O LED circular identifica o servidor do ciclo ativo, desde o início da consulta até a transição efetiva para o próximo ciclo. Permanece aceso durante o intervalo de coleta, mesmo após a resposta. Usa a cor de atividade do tema e cinza-claro quando inativo. O motor procura outra referência elegível quando a próxima está indisponível. Se todas estiverem temporariamente bloqueadas, aguarda a primeira liberação, mantendo o LED do último ciclo até a transição efetiva. Todos ficam apagados quando o monitoramento para ou ainda não houve um ciclo.
+
+## Painel experimental v84
+Seis abas na tela inicial, gráfico das últimas 60 medições e 12 referências (oito experimentais). Intervalo nominal de 5 segundos, mínimo de 60 segundos por destino. Respostas sem CORS verificável não são consideradas sucesso.
