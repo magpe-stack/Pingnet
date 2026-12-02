@@ -945,3 +945,6 @@ Seis abas na tela inicial, gráfico das últimas 60 medições e 12 referências
 
 ### Painel inicial
 Qualidade reúne notas (incluindo Tudo, histórico do perfil) e servidores; demais abas: Coletas, Latência, Estatísticas e Timeline. Respostas HTTP opacas são marcadas com asterisco e não entram na nota.
+
+### Painel inicial
+Qualidade, Latência e Estatísticas. Estatísticas reúne Coletas de hoje, Estatísticas de hoje e Timeline hoje. Sete referências foram substituídas por candidatos CORS verificáveis; homologação no navegador pendente.
