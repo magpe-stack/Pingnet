@@ -32,7 +32,7 @@ import {paintTimeline} from './timeline.js';
 import {summarize,dayBounds} from './analytics.js';
 import {list} from './database.js';
 import {labels} from './states.js';
-import {start,stop,snapshot,loadLatest,targets,onMonitorHidden,onMonitorReturn,onMonitorPageHide} from './monitor.js';
+import {start,stop,snapshot,loadLatest,targets,measurementActivity,onMonitorHidden,onMonitorReturn,onMonitorPageHide} from './monitor.js';
 import {initializeDatabase,databaseStatus,get,put} from './database.js';
 import {themes,validTheme} from './themes.js';
 import {groups,current} from './navigation.js';import {getMode,saveMode,getTheme,saveTheme} from './preferences.js';import {render} from './views.js';
@@ -127,3 +127,11 @@ function syncQuickSentinel(){quickSentinel.setAttribute('aria-pressed',String(se
 quickSentinel.addEventListener('click',()=>setSentinel(!sentinelActive()));document.addEventListener('pingnet:sentinel',syncQuickSentinel);syncQuickSentinel();
 quickTheme.addEventListener('click',()=>{const i=themes.findIndex(t=>t.id===document.documentElement.dataset.theme),t=themes[(i+1)%themes.length];document.documentElement.dataset.theme=t.id;const saved=saveTheme(t.id);persistAppearance();syncAppearance();quickStatus.textContent='Tema '+t.name+(saved?'':' · preferência local não guardada');document.dispatchEvent(new CustomEvent('pingnet:theme-selected',{detail:{theme:t.id}}));});
 const originalSave=document.querySelector('#file-save'),originalStatus=document.querySelector('#file-status');quickSave.addEventListener('click',()=>{if(!originalSave.disabled){quickStatus.textContent='Salvando…';originalSave.click();}});new MutationObserver(()=>{quickSave.disabled=originalSave.disabled;quickStatus.textContent=originalStatus.textContent;}).observe(originalStatus,{childList:true,subtree:true,characterData:true});new MutationObserver(()=>{quickSave.disabled=originalSave.disabled;}).observe(originalSave,{attributes:true,attributeFilter:['disabled']});
+
+const quickRestore=document.querySelector('#quick-open'),originalOpen=document.querySelector('#file-open');
+quickRestore.addEventListener('click',()=>{if(!originalOpen.disabled)originalOpen.click();});
+new MutationObserver(()=>{quickRestore.disabled=originalOpen.disabled;}).observe(originalOpen,{attributes:true,attributeFilter:['disabled']});
+document.querySelector('#quick-profile').addEventListener('click',()=>{quickOpen(false);if(location.hash!=='#minha-conexao')location.hash='minha-conexao';else main.focus();});
+let activityFrame=0;
+function paintMeasurement(){cancelAnimationFrame(activityFrame);activityFrame=0;const bar=main.querySelector('#measure-bar');if(!bar)return;const a=measurementActivity(),elapsed=a?performance.now()-a.start:0;const value=!a?0:a.done?100:Math.min(95,8+87*(1-Math.exp(-elapsed/900)));bar.firstElementChild.style.width=value+'%';bar.setAttribute('aria-label',a?(a.done?'Medição encerrada: ':'Medindo: ')+a.target:'Aguardando medição');if(a&&!a.done)activityFrame=requestAnimationFrame(paintMeasurement);}
+document.addEventListener('pingnet:measurement-activity',paintMeasurement);window.addEventListener('hashchange',paintMeasurement);document.addEventListener('visibilitychange',paintMeasurement);setInterval(()=>{if(!activityFrame||measurementActivity()?.done)paintMeasurement();},1000);
