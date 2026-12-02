@@ -185,7 +185,7 @@ As categorias podem ser expandidas ou recolhidas para reduzir a quantidade de op
 
 [↩ Sumário](#sumario-2-4-menu-de-acesso-rapido)
 
-O menu de acesso rápido do cabeçalho abre para a esquerda e fecha para a direita, sem deslocar o conteúdo. Os oito atalhos são: Salvar, Abrir, claro/escuro, próximo tema, modo silencioso, Sentinela, tela cheia e Minha Conexão. O tema avança na ordem da galeria e retorna ao primeiro após o último. Salvar e Abrir utilizam os mesmos fluxos do menu Arquivo. A barra abaixo dos servidores indica a atividade de cada consulta real; o avanço é aproximado e o preenchimento completo indica encerramento, não sucesso. Esc ou toque fora fecha o painel.
+O menu de acesso rápido do cabeçalho abre para a esquerda e fecha para a direita, sem deslocar o conteúdo. Os oito atalhos são: Salvar, Abrir, claro/escuro, próximo tema, modo silencioso, Sentinela, tela cheia e Minha Conexão. O tema avança na ordem da galeria e retorna ao primeiro após o último. Salvar e Abrir utilizam os mesmos fluxos do menu Arquivo. A barra abaixo dos servidores acompanha o intervalo programado pelo motor de coleta, normalmente 12 segundos. Ela zera no início de uma consulta real, ajusta-se aos atrasos e aguarda a próxima consulta quando chega ao fim. O preenchimento não indica sucesso nem progresso da transferência. Esc ou toque fora fecha o painel.
 
 
 

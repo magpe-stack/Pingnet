@@ -126,3 +126,5 @@ main h2>.visual-icon,main h3>.visual-icon{width:20px;height:20px}
 @media(max-width:600px){.monitor-heading h2{font-size:clamp(.85rem,3.6vw,1.15rem)}.home-date{padding:3px 4px}.home-quality .rating-card{min-height:52px}.home-quality .rating-tag{font-size:clamp(.46rem,2.05vw,.65rem);letter-spacing:-.025em}}
 
 .measure-bar{height:6px;margin:4px 0;background:var(--line);border-radius:8px;overflow:hidden}.measure-bar span{display:block;height:100%;width:0;background:var(--primary);border-radius:inherit;transition:width 100ms linear}@media(prefers-reduced-motion:reduce){.measure-bar span{transition:none}}
+
+.measure-bar span{transition:none}.measure-bar.overdue span{animation:measure-wait 1.2s ease-in-out infinite alternate}@keyframes measure-wait{to{opacity:.55}}@media(prefers-reduced-motion:reduce){.measure-bar.overdue span{animation:none}}

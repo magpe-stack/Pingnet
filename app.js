@@ -133,5 +133,15 @@ quickRestore.addEventListener('click',()=>{if(!originalOpen.disabled)originalOpe
 new MutationObserver(()=>{quickRestore.disabled=originalOpen.disabled;}).observe(originalOpen,{attributes:true,attributeFilter:['disabled']});
 document.querySelector('#quick-profile').addEventListener('click',()=>{quickOpen(false);if(location.hash!=='#minha-conexao')location.hash='minha-conexao';else main.focus();});
 let activityFrame=0;
-function paintMeasurement(){cancelAnimationFrame(activityFrame);activityFrame=0;const bar=main.querySelector('#measure-bar');if(!bar)return;const a=measurementActivity(),elapsed=a?performance.now()-a.start:0;const value=!a?0:a.done?100:Math.min(95,8+87*(1-Math.exp(-elapsed/900)));bar.firstElementChild.style.width=value+'%';bar.setAttribute('aria-label',a?(a.done?'Medição encerrada: ':'Medindo: ')+a.target:'Aguardando medição');if(a&&!a.done)activityFrame=requestAnimationFrame(paintMeasurement);}
-document.addEventListener('pingnet:measurement-activity',paintMeasurement);window.addEventListener('hashchange',paintMeasurement);document.addEventListener('visibilitychange',paintMeasurement);setInterval(()=>{if(!activityFrame||measurementActivity()?.done)paintMeasurement();},1000);
+function paintMeasurement(){
+ cancelAnimationFrame(activityFrame);activityFrame=0;
+ const bar=main.querySelector('#measure-bar');if(!bar)return;
+ const a=measurementActivity(),now=performance.now();
+ const value=a?Math.max(0,Math.min(100,100*(now-a.start)/Math.max(1,a.next-a.start))):0;
+ bar.firstElementChild.style.width=value+'%';
+ bar.classList.toggle('overdue',!!a&&value>=100);
+ bar.setAttribute('aria-label',!a?'Monitoramento aguardando ou inativo':a.phase==='measuring'?'Medindo: '+a.target:a.phase==='recording'?'Registrando medição':'Aguardando próxima medição');
+ bar.setAttribute('aria-valuenow',String(Math.round(value)));
+ if(a&&!document.hidden)activityFrame=requestAnimationFrame(paintMeasurement);
+}
+document.addEventListener('pingnet:measurement-activity',paintMeasurement);window.addEventListener('hashchange',paintMeasurement);document.addEventListener('visibilitychange',paintMeasurement);setInterval(()=>{if(!activityFrame)paintMeasurement();},1000);
