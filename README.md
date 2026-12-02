@@ -935,3 +935,7 @@ Em Configurações → Central de manutenção, use Verificar agora para consult
 [Voltar ao sumário](#sumario)
 
 ---
+
+### LEDs de atividade dos servidores
+
+O LED circular de cada servidor usa a cor de atividade do tema durante sua requisição real e cinza-claro quando inativo. Entre requisições, todos ficam apagados. A barra continua indicando o intervalo de coleta.

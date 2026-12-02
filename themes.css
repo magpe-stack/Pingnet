@@ -22,3 +22,29 @@
 :root[data-theme="cereja"][data-mode="dark"] {--bg:#1b2021;--surface:#30343f;--ink:#ffd9da;--primary:#ea638c;--accent:#ea638c;--line:#ffd9da;--muted:#ffd9da;--focus:#ffd9da;--hover:#41414b;--on-primary:#000000;}
 :root[data-theme="extravagante"][data-mode="light"] {--bg:#faf8f5;--surface:#ffffff;--ink:#033b4d;--primary:#033b4d;--accent:#f28900;--line:#033b4d;--muted:#033b4d;--focus:#033b4d;--hover:#ebeff1;--on-primary:#ffffff;}
 :root[data-theme="extravagante"][data-mode="dark"] {--bg:#192b33;--surface:#033b4d;--ink:#faf8f5;--primary:#84d4ea;--accent:#84d4ea;--line:#faf8f5;--muted:#faf8f5;--focus:#faf8f5;--hover:#174a5a;--on-primary:#000000;}
+
+/* Indicadores: contraste mínimo 3:1 contra a base neutra. */
+:root[data-theme="jardim"][data-mode="light"]{--measurement-active:#606c38;}
+:root[data-theme="jardim"][data-mode="dark"]{--measurement-active:#a87a47;}
+:root[data-theme="verao"][data-mode="light"]{--measurement-active:#023047;}
+:root[data-theme="verao"][data-mode="dark"]{--measurement-active:#61899c;}
+:root[data-theme="vulcao"][data-mode="light"]{--measurement-active:#780000;}
+:root[data-theme="vulcao"][data-mode="dark"]{--measurement-active:#5b8aa7;}
+:root[data-theme="ecologico"][data-mode="light"]{--measurement-active:#3a5a40;}
+:root[data-theme="ecologico"][data-mode="dark"]{--measurement-active:#7e886a;}
+:root[data-theme="elegante"][data-mode="light"]{--measurement-active:#14213d;}
+:root[data-theme="elegante"][data-mode="dark"]{--measurement-active:#b5750c;}
+:root[data-theme="sol"][data-mode="light"]{--measurement-active:#720026;}
+:root[data-theme="sol"][data-mode="dark"]{--measurement-active:#ba713d;}
+:root[data-theme="aco"][data-mode="light"]{--measurement-active:#495057;}
+:root[data-theme="aco"][data-mode="dark"]{--measurement-active:#7e848a;}
+:root[data-theme="oceano"][data-mode="light"]{--measurement-active:#0077b6;}
+:root[data-theme="oceano"][data-mode="dark"]{--measurement-active:#0090ad;}
+:root[data-theme="mistico"][data-mode="light"]{--measurement-active:#5a189a;}
+:root[data-theme="mistico"][data-mode="dark"]{--measurement-active:#a769d6;}
+:root[data-theme="cafe"][data-mode="light"]{--measurement-active:#6f1d1b;}
+:root[data-theme="cafe"][data-mode="dark"]{--measurement-active:#a17f4b;}
+:root[data-theme="cereja"][data-mode="light"]{--measurement-active:#89023e;}
+:root[data-theme="cereja"][data-mode="dark"]{--measurement-active:#d55a7f;}
+:root[data-theme="extravagante"][data-mode="light"]{--measurement-active:#033b4d;}
+:root[data-theme="extravagante"][data-mode="dark"]{--measurement-active:#578c9a;}
