@@ -938,4 +938,4 @@ Em Configurações → Central de manutenção, use Verificar agora para consult
 
 ### LEDs de atividade dos servidores
 
-O LED circular acende antes do envio da requisição real, permanece aceso durante a consulta e apaga ao terminar, inclusive em caso de falha ou timeout. Usa a cor de atividade do tema e cinza-claro quando inativo. Entre requisições, todos ficam apagados. A barra continua indicando o intervalo de coleta.
+O LED circular identifica o servidor do ciclo ativo, desde o início da consulta até a transição efetiva para o próximo ciclo. Permanece aceso durante o intervalo de coleta, mesmo após a resposta. Usa a cor de atividade do tema e cinza-claro quando inativo. Todos ficam apagados quando o monitoramento para ou a referência do ciclo está indisponível.
