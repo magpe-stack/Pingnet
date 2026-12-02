@@ -130,3 +130,5 @@ main h2>.visual-icon,main h3>.visual-icon{width:20px;height:20px}
 .measure-bar span{transition:none}.measure-bar.overdue span{animation:measure-wait 1.2s ease-in-out infinite alternate}@keyframes measure-wait{to{opacity:.55}}@media(prefers-reduced-motion:reduce){.measure-bar.overdue span{animation:none}}
 
 #monitor-results .metric{position:relative}#monitor-results .metric>small:first-of-type{padding-right:10px}#monitor-results .server-led{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:#E5E7EB;pointer-events:none}#monitor-results .server-led.lit{background:var(--measurement-active,var(--primary))}
+
+#monitor-results .server-led{display:block;transition:none;animation:none}
