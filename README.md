@@ -942,3 +942,6 @@ O LED circular identifica o servidor do ciclo ativo, desde o início da consulta
 
 ## Painel experimental v84
 Seis abas na tela inicial, gráfico das últimas 60 medições e 12 referências (oito experimentais). Intervalo nominal de 5 segundos, mínimo de 60 segundos por destino. Respostas sem CORS verificável não são consideradas sucesso.
+
+### Painel inicial
+Qualidade reúne notas (incluindo Tudo, histórico do perfil) e servidores; demais abas: Coletas, Latência, Estatísticas e Timeline. Respostas HTTP opacas são marcadas com asterisco e não entram na nota.
