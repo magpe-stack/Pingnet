@@ -948,3 +948,7 @@ Qualidade reúne notas (incluindo Tudo, histórico do perfil) e servidores; dema
 
 ### Painel inicial
 Qualidade, Latência e Estatísticas. Estatísticas reúne Coletas de hoje, Estatísticas de hoje e Timeline hoje. Sete referências foram substituídas por candidatos CORS verificáveis; homologação no navegador pendente.
+
+### Legenda do gráfico de latência
+
+A linha de nota usa a cor de texto do tema. As colunas usam verde (até 50 ms), verde-oliva (acima de 50 até 100 ms), amarelo-ocre (acima de 100 até 200 ms), laranja (acima de 200 até 400 ms) e vermelho (acima de 400 ms), com tonalidades ajustadas ao modo claro ou escuro. O símbolo × indica falha ou resposta não verificada. As faixas são referências visuais e não alteram a pontuação.
