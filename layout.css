@@ -143,3 +143,5 @@ main h2>.visual-icon,main h3>.visual-icon{width:20px;height:20px}
 :root{--chart-note:var(--ink);--chart-latency-1:#15803d;--chart-latency-2:#4d7c0f;--chart-latency-3:#a16207;--chart-latency-4:#c2410c;--chart-latency-5:#b91c1c;--chart-failure:#b91c1c}
 :root[data-mode=dark]{--chart-latency-1:#4ade80;--chart-latency-2:#a3e635;--chart-latency-3:#facc15;--chart-latency-4:#fb923c;--chart-latency-5:#f87171;--chart-failure:#f87171}
 .chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;font-size:clamp(.68rem,1.5vw,.85rem)}.chart-legend span{display:inline-flex;align-items:center;gap:5px}.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}.chart-legend .chart-note-key{width:20px;height:3px;background:var(--chart-note)}.chart-failure-key{color:var(--chart-failure)}
+
+.chart-legend .chart-latency-key-group{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;flex-basis:100%}.chart-latency-key-group strong{font-weight:700}
